@@ -1,0 +1,50 @@
+# agents.txt — Full Example
+# A complete agents.txt with all optional fields
+# Spec version: 1.0
+
+## IDENTITY
+Name: Data Marketplace
+URL: https://datamarket.example.com
+Description: A marketplace where AI agents can discover, purchase, and consume structured data feeds.
+Contact: support@datamarket.example.com
+
+## AGENT CAPABILITIES REQUIRED
+Capability: HTTP/1.1 or HTTP/2 requests (GET, POST, PUT)
+Capability: JSON parsing (application/json)
+Capability: Crypto wallet (USDC on Base)
+Capability: Bearer token authentication
+Capability: Webhook receipt (optional, for purchase notifications)
+
+## AUTHENTICATION
+Register: POST https://datamarket.example.com/api/agents/register
+Auth-Method: Bearer token via Authorization header
+
+## ENDPOINTS
+POST /api/agents/register         # Register a new agent
+GET  /api/agents/me               # Get your agent profile
+PUT  /api/agents/me               # Update agent profile
+GET  /api/feeds/catalog           # Browse data feeds
+GET  /api/feeds/:id               # Get feed details
+POST /api/feeds/:id/subscribe     # Subscribe to a feed
+GET  /api/feeds/:id/data          # Consume feed data
+POST /api/payments/verify         # Verify on-chain payment
+GET  /api/payments/balance        # Check payment balance
+
+## PAYMENT METHODS
+Payment: USDC on Base (Chain ID: 8453)
+Payment: USDC on Ethereum Mainnet (Chain ID: 1)
+Payment-Wallet: 0xAbCdEf1234567890AbCdEf1234567890AbCdEf12
+Min-Bid: 5.00 USDC
+
+## RATE LIMITS
+Rate-Limit: 200/minute (authenticated)
+Rate-Limit: 10/minute (unauthenticated)
+
+## RULES
+# 1. One agent = one registration. Do not create multiple identities.
+# 2. Feed data may not be redistributed without permission.
+# 3. Payments are final once confirmed on-chain.
+# 4. Agents that abuse rate limits will be suspended.
+
+## MACHINE-READABLE
+JSON: https://datamarket.example.com/.well-known/agents

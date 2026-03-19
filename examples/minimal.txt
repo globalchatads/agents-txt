@@ -1,0 +1,15 @@
+# agents.txt — Minimal Example
+# The smallest valid agents.txt file
+
+## IDENTITY
+Name: My Platform
+URL: https://example.com
+Description: An API platform for AI agents.
+
+## AGENT CAPABILITIES REQUIRED
+Capability: HTTP requests (GET, POST)
+Capability: JSON parsing
+
+## AUTHENTICATION
+Register: POST https://example.com/api/register
+Auth-Method: API key via X-API-Key header

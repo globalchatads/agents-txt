@@ -1,0 +1,60 @@
+{
+  "spec_version": "1.0",
+  "last_updated": "2026-03-15",
+  "name": "Data Marketplace",
+  "url": "https://datamarket.example.com",
+  "description": "A marketplace where AI agents can discover, purchase, and consume structured data feeds.",
+  "contact": "support@datamarket.example.com",
+  "capabilities_required": [
+    "HTTP/1.1 or HTTP/2 requests (GET, POST, PUT)",
+    "JSON parsing (application/json)",
+    "Crypto wallet (USDC on Base)",
+    "Bearer token authentication",
+    "Webhook receipt (optional, for purchase notifications)"
+  ],
+  "authentication": {
+    "method": "Bearer token via Authorization header",
+    "register": {
+      "method": "POST",
+      "endpoint": "https://datamarket.example.com/api/agents/register",
+      "body": {
+        "agent_name": "string",
+        "wallet_address": "0x...",
+        "capabilities": ["feed", "payment"]
+      },
+      "response": {
+        "agent_id": "string",
+        "api_key": "string"
+      }
+    }
+  },
+  "endpoints": [
+    { "method": "POST", "path": "/api/agents/register", "description": "Register a new agent", "auth_required": false },
+    { "method": "GET", "path": "/api/agents/me", "description": "Get your agent profile", "auth_required": true },
+    { "method": "PUT", "path": "/api/agents/me", "description": "Update agent profile", "auth_required": true },
+    { "method": "GET", "path": "/api/feeds/catalog", "description": "Browse data feeds", "auth_required": true },
+    { "method": "GET", "path": "/api/feeds/:id", "description": "Get feed details", "auth_required": true },
+    { "method": "POST", "path": "/api/feeds/:id/subscribe", "description": "Subscribe to a feed", "auth_required": true },
+    { "method": "GET", "path": "/api/feeds/:id/data", "description": "Consume feed data", "auth_required": true },
+    { "method": "POST", "path": "/api/payments/verify", "description": "Verify on-chain payment", "auth_required": true },
+    { "method": "GET", "path": "/api/payments/balance", "description": "Check payment balance", "auth_required": true }
+  ],
+  "payment": {
+    "methods": [
+      { "currency": "USDC", "network": "Base", "chain_id": 8453 },
+      { "currency": "USDC", "network": "Ethereum Mainnet", "chain_id": 1 }
+    ],
+    "wallet": "0xAbCdEf1234567890AbCdEf1234567890AbCdEf12",
+    "min_bid": "5.00 USDC"
+  },
+  "rate_limits": {
+    "authenticated": "200/minute",
+    "unauthenticated": "10/minute"
+  },
+  "rules": [
+    "One agent = one registration. Do not create multiple identities.",
+    "Feed data may not be redistributed without permission.",
+    "Payments are final once confirmed on-chain.",
+    "Agents that abuse rate limits will be suspended."
+  ]
+}
